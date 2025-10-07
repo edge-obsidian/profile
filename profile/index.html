@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Ngyễn Quốc Bảo" />
+  <title>NQB's profile</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <div class="avatar-frame">
+      <img src="assets/avatar.jpg" alt="Ảnh đại diện của Nguyễn Quốc Bảo" class="avatar" />
+      <img src="assets/frame.png" alt="Khung viền ảnh đại diện" class="avatar-border" />
+    </div>
+    
+    <div class="name">
+      Nguyễn Quốc Bảo
+      <img src="./assets/verified.png" alt="Huy hiệu xác minh" class="verified-badge" />
+    </div>
+
+    <div class="info">
+      <button class="button" onclick="location.href='https://zalo.me/0943379497'">
+        <i>Zalo: 0943379497</i>
+      </button>
+    </div>
+
+    <div class="button-container">
+      <button class="button" onclick="location.href='https://www.facebook.com/obsidianedge2k9/'">
+        <i class="fab fa-facebook"></i> Facebook
+      </button>
+      <button class="button" onclick="location.href='https://www.tiktok.com/@astraking752'">
+        <i class="fab fa-tiktok"></i> TikTok
+      </button>
+      <button class="button" onclick="location.href='https://github.com/edge-obsidian'">
+        <i class="fab fa-github"></i> GitHub
+      </button>
+      <button class="button" onclick="location.href='https://qrcode-nl6s.onrender.com/'">
+        <i class="fa fa-qrcode"></i> Web Tạo Mã QR
+      </button>
+    </div>
+
+    <hr class="divider" />
+  </div>
+
+  <button class="music-btn" id="music-btn">
+    <i class="fas fa-play"></i>
+  </button>
+  <audio id="background-music" loop>
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const musicBtn = document.getElementById('music-btn');
+    const music = document.getElementById('background-music');
+    const musicIcon = musicBtn.querySelector('i');
+
+    musicBtn.addEventListener('click', () => {
+      if (music.paused) {
+        music.play().catch(error => {
+          console.error('Lỗi phát nhạc:', error);
+        });
+        musicIcon.classList.replace('fa-play', 'fa-pause');
+      } else {
+        music.pause();
+        musicIcon.classList.replace('fa-pause', 'fa-play');
+      }
+    });
+
+    const downloadBtn = document.getElementById('download-qr-btn');
+
+    downloadBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.href = 'assets/QR_Vanh.jpg';
+      link.click();
+    });
+  </script>
+</body>
+</html>
